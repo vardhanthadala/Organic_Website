@@ -283,6 +283,10 @@ header {
   font-size: 25px
 }
 
+.nav-links a.mobile-only {
+  display: none;
+}
+
 .hero {
   min-height: 560px;
   display: grid;
@@ -1025,6 +1029,10 @@ footer {
   .nav-links a {
     padding: 10px 14px;
     border-radius: 12px;
+  }
+
+  .nav-links a.mobile-only {
+    display: block;
   }
 
   .nav-links.open {
