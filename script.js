@@ -186,9 +186,12 @@ scrollTargets.forEach((el) => {
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      entry.target.classList.toggle('visible', entry.isIntersecting);
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
     });
-  }, { threshold: 0.01, rootMargin: '0px' });
+  }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
   scrollTargets.forEach(el => observer.observe(el));
 } else {
   scrollTargets.forEach(el => el.classList.add('visible'));

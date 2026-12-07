@@ -26,7 +26,7 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   interpolate-size: allow-keywords;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -35,7 +35,7 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   max-width: 100%;
 }
@@ -114,27 +114,21 @@ header {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
+  gap: 28px;
+  font-size: 14px;
   font-weight: 500;
-  background: rgba(245, 247, 245, .85);
-  padding: 5px 7px;
-  border-radius: 100px;
-  border: 1px solid rgba(222, 214, 200, .7);
 }
 
 .nav-links a {
-  padding: 8px 16px;
-  border-radius: 100px;
+  padding: 6px 2px;
   color: var(--ink);
   white-space: nowrap;
-  transition: background-color .25s ease, color .25s ease, transform .2s ease;
+  position: relative;
+  transition: color .25s ease;
 }
 
 .nav-links a:hover {
-  background: var(--white);
   color: var(--green);
-  box-shadow: 0 2px 8px rgba(24, 53, 31, .06);
 }
 
 .nav-actions {
@@ -1306,6 +1300,19 @@ footer {
     font-size: 21px;
   }
 
+  .brand-logo {
+    height: 30px;
+  }
+
+  footer .brand-logo {
+    height: 34px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
   .btn {
     padding: 12px 18px;
     font-size: 12px;
@@ -1350,6 +1357,14 @@ footer {
     height: 600px;
   }
 
+  .brand-logo {
+    height: 48px;
+  }
+
+  footer .brand-logo {
+    height: 52px;
+  }
+
   .story-image {
     height: 560px;
   }
@@ -1388,6 +1403,22 @@ footer {
 
   .logo {
     font-size: 36px;
+  }
+
+  .brand-logo {
+    height: 58px;
+  }
+
+  footer .brand-logo {
+    height: 64px;
+  }
+
+  .gallery-grid {
+    gap: 36px;
+  }
+
+  main iframe {
+    height: 540px;
   }
 
   .nav-links {
@@ -2521,9 +2552,26 @@ footer {
 
 
 .brand-logo {
-  height: 64px;
+  height: 40px;
   width: auto;
   display: block;
   object-fit: contain;
-  mix-blend-mode: multiply;
+}
+
+footer .brand-logo {
+  height: 44px;
+}
+
+@media(max-width:760px) {
+  .brand-logo {
+    height: 34px;
+  }
+
+  footer .brand-logo {
+    height: 38px;
+  }
+
+  main iframe {
+    height: 300px;
+  }
 }
