@@ -349,9 +349,23 @@ h1 {
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
 }
 
-.hero-photo img {
+.hero-photo img,
+.hero-photo video {
+  width: 100%;
   height: 100%;
+  object-fit: cover;
   object-position: center;
+  display: block;
+  transition: opacity .45s ease;
+}
+
+.hero-photo video {
+  transform: scale(1.12);
+  transform-origin: center center;
+}
+
+.hero-photo video.is-fading {
+  opacity: 0;
 }
 
 .organic-stamp {
@@ -1550,6 +1564,22 @@ footer {
   object-position: center;
   display: block;
   transition: opacity .45s ease;
+}
+
+.story-hero-banner:has(img) {
+  height: clamp(300px, 45vw, 560px);
+  width: 100%;
+  max-width: 100%;
+}
+
+.story-hero-banner:has(img) img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.story-hero-banner img.is-fading {
+  opacity: 0;
 }
 
 .story-hero-banner video {

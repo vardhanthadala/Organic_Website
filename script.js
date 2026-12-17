@@ -234,6 +234,27 @@ if (storyHeroVideo) {
   storyHeroVideo.addEventListener('ended', switchClip);
 }
 
+const storyBannerSlide = document.getElementById('storyBannerSlide');
+if (storyBannerSlide) {
+  const storySlides = [
+    'assets/images/story-slide-1.jpg',
+    'assets/images/story-slide-2.jpg',
+    'assets/images/story-slide-3.jpg',
+    'assets/images/story-slide-4.jpg',
+    'assets/images/story-slide-5.jpg'
+  ];
+  storySlides.forEach(src => { const img = new Image(); img.src = src; });
+  let slideIdx = 0;
+  setInterval(() => {
+    storyBannerSlide.classList.add('is-fading');
+    setTimeout(() => {
+      slideIdx = (slideIdx + 1) % storySlides.length;
+      storyBannerSlide.src = storySlides[slideIdx];
+      storyBannerSlide.classList.remove('is-fading');
+    }, 450);
+  }, 3600);
+}
+
 const statItems = document.querySelectorAll('.story-stats .stat-item h3');
 if (statItems.length && 'IntersectionObserver' in window) {
   const statsObserver = new IntersectionObserver((entries) => {
